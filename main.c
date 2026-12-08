@@ -1198,7 +1198,7 @@ void init_app_eeprom(void)
     eeprom_write(EEPROM_SENSOR5_ZONE, DEFAULT_SENSOR_ZONE);
     eeprom_write(EEPROM_SENSOR5_SUBZONE, DEFAULT_SENSOR_SUBZONE);
 
-    // Absolut low temperatures
+    // Absolute low temperatures
 
     eeprom_write(EEPROM_ABSOLUT_LOW0_MSB, DEFAULT_LOW_MSB);
     eeprom_write(EEPROM_ABSOLUT_LOW0_LSB, DEFAULT_LOW_LSB);

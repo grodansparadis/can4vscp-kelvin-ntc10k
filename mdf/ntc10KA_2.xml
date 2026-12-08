@@ -108,7 +108,7 @@
 			Bit 4: Enable high alarm if set to 1\n 
 			Bit 5: Send TurnOn/TurnOff events instead of alarm events.\n 
 			Bit 6: Invert TurnOn/TurnOff sendings.\n 
-			Bit 7: Continous alarm events.\n 
+			Bit 7: Continuous alarm events.\n 
 			</description>
 			<access>rw</access>
 			<bit pos="0" width="2" default="false" >
@@ -196,7 +196,7 @@
 			Bit 4: Enable high alarm if set to 1\n 
 			Bit 5: Send TurnOn/TurnOff events instead of alarm events.\n 
 			Bit 6: Invert TurnOn/TurnOff sendings.\n 
-			Bit 7: Continous alarm events.\n 
+			Bit 7: Continuous alarm events.\n 
 			</description>
 			<access>rw</access>
 			<bit pos="0" width="2" default="false" >
@@ -283,7 +283,7 @@
 			Bit 4: Enable high alarm if set to 1\n 
 			Bit 5: Send TurnOn/TurnOff events instead of alarm events.\n 
 			Bit 6: Invert TurnOn/TurnOff sendings.\n 
-			Bit 7: Continous alarm events.\n 
+			Bit 7: Continuous alarm events.\n 
 			</description>
 			<access>rw</access>
 			<bit pos="0" width="2" default="false" >
@@ -373,7 +373,7 @@
 			Bit 4: Enable high alarm if set to 1\n 
 			Bit 5: Send TurnOn/TurnOff events instead of alarm events.\n 
 			Bit 6: Invert TurnOn/TurnOff sendings.\n 
-			Bit 7: Continous alarm events.\n 
+			Bit 7: Continuous alarm events.\n 
 			</description>
 			<access>rw</access>
 			<bit pos="0" width="2" default="false" >
@@ -463,7 +463,7 @@
 			Bit 4: Enable high alarm if set to 1\n 
 			Bit 5: Send TurnOn/TurnOff events instead of alarm events.\n 
 			Bit 6: Invert TurnOn/TurnOff sendings.\n  
-			Bit 7: Continous alarm events.\n 
+			Bit 7: Continuous alarm events.\n 
 			</description>
 			<access>rw</access>
 			<bit pos="0" width="2" default="false" >
@@ -553,7 +553,7 @@
 			Bit 4: Enable high alarm if set to 1\n 
 			Bit 5: Send TurnOn/TurnOff events instead of alarm events.\n 
 			Bit 6: Invert TurnOn/TurnOff sendings.\n 
-			Bit 7: Continous alarm events.\n 
+			Bit 7: Continuous alarm events.\n 
 			</description>
 			<access>rw</access>
 			<bit pos="0" width="2" default="false" >
@@ -2738,9 +2738,9 @@
 
 		<abstraction id="Abslow0" type="int16_t"  default="0"
 							page = "0" offset = "86" >
-			<name lang="en">Absolut high temperatur for sensor 0</name>
+			<name lang="en">Absolute high temperature for sensor 0</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 0.\n
+				Absolute high temperature for sensor 0.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2749,9 +2749,9 @@
 		
 		<abstraction id="Abslow1" type="int16_t"  default="0"
 							page = "0" offset = "88" >
-			<name lang="en">Absolut high temperatur for sensor 1</name>
+			<name lang="en">Absolute high temperature for sensor 1</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 1.\n
+				Absolute high temperature for sensor 1.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2760,9 +2760,9 @@
 
 		<abstraction id="Abslow2" type="int16_t"  default="0"
 							page = "0" offset = "90" >
-			<name lang="en">Absolut high temperatur for sensor 2</name>
+			<name lang="en">Absolute high temperature for sensor 2</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 2.\n
+				Absolute high temperature for sensor 2.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2771,9 +2771,9 @@
 
 		<abstraction id="Abslow3" type="int16_t"  default="0"
 							page = "0" offset = "92" >
-			<name lang="en">Absolut high temperatur for sensor 3</name>
+			<name lang="en">Absolute high temperature for sensor 3</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 3.\n
+				Absolute high temperature for sensor 3.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2782,9 +2782,9 @@
 
 		<abstraction id="Abslow4" type="int16_t"  default="0"
 							page = "0" offset = "94" >
-			<name lang="en">Absolut high temperatur for sensor 4</name>
+			<name lang="en">Absolute high temperature for sensor 4</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 4.\n
+				Absolute high temperature for sensor 4.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2793,9 +2793,9 @@
 
 		<abstraction id="Abslow5" type="int16_t"  default="0"
 							page = "0" offset = "96" >
-			<name lang="en">Absolut high temperatur for sensor 5</name>
+			<name lang="en">Absolute high temperature for sensor 5</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 5.\n
+				Absolute high temperature for sensor 5.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2804,9 +2804,9 @@
 		
 		<abstraction id="Abshigh0" type="int16_t" default="0" 
 							page = "0" offset = "98" >
-			<name lang="en">Absolut high temperatur for sensor 0</name>
+			<name lang="en">Absolute high temperature for sensor 0</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 0.\n
+				Absolute high temperature for sensor 0.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2815,9 +2815,9 @@
 
 		<abstraction id="Abshigh1" type="int16_t" default="0" 
 							page = "0" offset = "100" >
-			<name lang="en">Absolut high temperatur for sensor 1</name>
+			<name lang="en">Absolute high temperature for sensor 1</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 1.\n
+				Absolute high temperature for sensor 1.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2826,9 +2826,9 @@
 
 		<abstraction id="Abshigh2" type="int16_t"  default="0"
 							page = "0" offset = "102" >
-			<name lang="en">Absolut high temperatur for sensor 2</name>
+			<name lang="en">Absolute high temperature for sensor 2</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 2.\n
+				Absolute high temperature for sensor 2.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2837,9 +2837,9 @@
 
 		<abstraction id="Abshigh3" type="int16_t"  default="0"
 							page = "0" offset = "104" >
-			<name lang="en">Absolut high temperatur for sensor 3</name>
+			<name lang="en">Absolute high temperature for sensor 3</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 3.\n
+				Absolute high temperature for sensor 3.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2848,9 +2848,9 @@
 
 		<abstraction id="Abshigh4" type="int16_t"  default="0"
 							page = "0" offset = "106" >
-			<name lang="en">Absolut high temperatur for sensor 4</name>
+			<name lang="en">Absolute high temperature for sensor 4</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 4.\n
+				Absolute high temperature for sensor 4.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>
@@ -2859,9 +2859,9 @@
 
 		<abstraction id="Abshigh5" type="int16_t"  default="0"
 							page = "0" offset = "108" >
-			<name lang="en">Absolut high temperatur for sensor 5</name>
+			<name lang="en">Absolute high temperature for sensor 5</name>
 			<description lang="en">
-				Absolut high temperatur for sensor 5.\n
+				Absolute high temperature for sensor 5.\n
 				This is the highest temperature measured for this sensor.
 				The value can be rested by writing any value to it.
 			</description>

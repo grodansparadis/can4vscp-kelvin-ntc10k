@@ -36,7 +36,7 @@ Typically the sent events are feed to the [decision matrix](https://grodansparad
 
 ## Alarm
 
-The module can send alarm events if the temperatur for a sensor goes above or below a set temperature value. When an alarm occurs a bit is set in the alarm register which is located in standard register position 128/0x80. You can read this register to see if the module have sent out any alarm events. When you read the register the alarm bits in the alarm register will be cleared.
+The module can send alarm events if the temperature for a sensor goes above or below a set temperature value. When an alarm occurs a bit is set in the alarm register which is located in standard register position 128/0x80. You can read this register to see if the module have sent out any alarm events. When you read the register the alarm bits in the alarm register will be cleared.
 
   
 [filename](./bottom-copyright.md ':include')
