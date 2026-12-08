@@ -8,7 +8,7 @@ The lower register space is further expanded in register pages (0-65535).
 
 The registers of the Kelvin NTC10K module control the behaviour of the module. You write to the registers to configure the module and read from the registers to get status information from the module.
 
-With the registers you can set the unit in which the temperature measureent will be reported. You can read sensor values. Set periods for sensor value reporting. set high and low alarm points. Set hysteresis for the alarms. Set the B value for the NTC sensor. Set the zone and subzone for the sensor. Set absolute high and low values for the sensor. Set calibration values for the sensor. Set the voltage used for the sensor. Read raw A/D values from the sensor. An more.
+With the registers you can set the unit in which the temperature measurement will be reported. You can read sensor values. Set periods for sensor value reporting. Set high and low alarm points. Set hysteresis for the alarms. Set the B value for the NTC sensor. Set the zone and subzone for the sensor. Set absolute high and low values for the sensor. Set calibration values for the sensor. Set the voltage used for the sensor. Read raw A/D values from the sensor. And more.
 
 Below is a description of the registers available for the Kelvin NTC10KA module.
 
@@ -69,7 +69,7 @@ It is possible to configure which data is reported in the sensor control registe
 |  18  |  0  | Temperature sensor 5 MSB. |
 |  19  |  0  | Temperature sensor 5 LSB. |
 
-All values stored as a twos complement number as temperature * 100.
+All values are stored as a two's complement number as temperature * 100.
 
 ## Report interval registers
 
@@ -102,7 +102,7 @@ All values stored as a twos complement number as temperature * 100.
 
 You find the B value for a specific NTC temperature sensor in it's datasheet. The correct B value set here is essential for the temperature calculations to be correct.
 
-You can us [this web-page](http://www.thinksrs.com/downloads/programs/Therm%20Calc/NTCCalibrator/NTCcalculator.htm) for a 10K thermistor if you have a sensor with an unknown beta value. The tool is also useful if yuu want to calibrate your sensor over a sspecific temperature range.
+You can use [this web page](http://www.thinksrs.com/downloads/programs/Therm%20Calc/NTCCalibrator/NTCcalculator.htm) for a 10K thermistor if you have a sensor with an unknown beta value. The tool is also useful if you want to calibrate your sensor over a specific temperature range.
 
 
 ## Low alarm registers
@@ -124,9 +124,9 @@ You can us [this web-page](http://www.thinksrs.com/downloads/programs/Therm%20Ca
 
 Writing any of these registers will reset high/low alarm conditions for that sensor.
 
-The value is stored as a twos complement number representing the temperature. **Note** note that the value is not stored as temperature times 100 as for some other registers.
+The value is stored as a two's complement number representing the temperature. **Note** that the value is not stored as temperature times 100 as for some other registers.
 
-The hysteresis value affects the low alarm after a low alarm condition has been set. The temperature must increase with `hysteresis degrees` before the low alarm condition is resetted.
+The hysteresis value affects the low alarm after a low alarm condition has been set. The temperature must increase by `hysteresis degrees` before the low alarm condition is reset.
 
 
 ## High alarm registers
@@ -148,13 +148,13 @@ The hysteresis value affects the low alarm after a low alarm condition has been 
 
 Writing any of these registers will reset high/low alarm conditions for that sensor.
 
-The value is stored as a twos complement number representing the temperature. **Note** note that the value is not stored as temperature times 100 as for some other registers.
+The value is stored as a two's complement number representing the temperature. **Note** that the value is not stored as temperature times 100 as for some other registers.
 
-The hysteresis value affects the high alarm after a high alarm condition has been set. The temperature must decrease with `hysteresis degrees` before the high alarm condition is resetted.
+The hysteresis value affects the high alarm after a high alarm condition has been set. The temperature must decrease by `hysteresis degrees` before the high alarm condition is reset.
 
 ## Sensor zone information registers
 
-Zone and subzone is used to identify the sensor that originated an event. For measurements the [senoridex](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_measurements?id=datacoding) is used to identify the sensor. The zone and subzone can also be used to identify the location of the sensor.
+Zone and subzone are used to identify the sensor that originated an event. For measurements the [sensor index](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_measurements?id=datacoding) is used to identify the sensor. The zone and subzone can also be used to identify the location of the sensor.
 
 | Register | Page | Description |
 | :------: | :--: | ----------- |
@@ -188,7 +188,7 @@ Zone and subzone is used to identify the sensor that originated an event. For me
 |  96  |  0  | Absolute low for sensor 5 MSB (Write to reset). |
 |  97  |  0  | Absolute low for sensor 5 LSB (Write to reset). |
 
-The value is stored as a twos complement number as temperature * 100.  Writing any of the registers will reset the value.
+The value is stored as a two's complement number as temperature * 100. Writing any of the registers will reset the value.
 
 ## Sensor absolute high temperature registers
 
@@ -207,7 +207,7 @@ The value is stored as a twos complement number as temperature * 100.  Writing a
 |  108  |  0  | Absolute high for sensor 5 MSB (Write to reset). |
 |  109  |  0  | Absolute high for sensor 5 LSB (Write to reset). |
 
-The value is stored as a twos complement number as temperature * 100.  Writing any of the registers will reset the stored value.
+The value is stored as a two's complement number as temperature * 100. Writing any of the registers will reset the stored value.
 
 ## Sensor hysteresis registers
 
@@ -256,7 +256,7 @@ Raw A/D values from the temperature sensor network can be read if it is a need f
 
 ## Sensor calibration registers
 
-The value in the calibration register is added to the measured sensor value before it's reported. The calibration value is stored as a two's complement temperature * 100 to allow for both positive and negative numbers. So 24.23 degrees is stored as 2423 and so on. This means that 100 will add one degree to the measured value while 65436 (0xFF9c) is -100 and will subtract one degree form the measured value. If you are unsecure on how two complement numbers work there is a guide [here](https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html)
+The value in the calibration register is added to the measured sensor value before it's reported. The calibration value is stored as a two's complement temperature * 100 to allow for both positive and negative numbers. So 24.23 degrees is stored as 2423 and so on. This means that 100 will add one degree to the measured value while 65436 (0xFF9c) is -100 and will subtract one degree from the measured value. If you are unsure how two's complement numbers work, there is a guide [here](https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html).
 
 | Register | Page | Description |
 | :------: | :--: | ----------- |

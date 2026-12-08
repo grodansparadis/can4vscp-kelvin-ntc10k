@@ -309,7 +309,7 @@ void ECANInitialize(void)
     #if ( ECAN_RXF2_MSG_TYPE_VAL == ECAN_MSG_STD )
         _SetStdRXFnValue(RXF2, ECAN_RXF2_VAL);
     #else
-        _SetXtdRXFnValue(RXF3, ECAN_RXF3_VAL);
+        _SetXtdRXFnValue(RXF2, ECAN_RXF2_VAL);
     #endif
 #endif
 
@@ -333,7 +333,7 @@ void ECANInitialize(void)
 
 #if ( (ECAN_RXF5_MODE_VAL == ECAN_RXFn_ENABLE) || (ECAN_FUNC_MODE_VAL == ECAN_MODE_0) )
     #if ( ECAN_RXF5_MSG_TYPE_VAL == ECAN_MSG_STD )
-        _SetStdRXFnValue(RXF5, ECAN_RXF4_VAL);
+        _SetStdRXFnValue(RXF5, ECAN_RXF5_VAL);
     #else
         _SetXtdRXFnValue(RXF5, ECAN_RXF5_VAL);
     #endif
@@ -360,9 +360,9 @@ void ECANInitialize(void)
 
     #if ( ECAN_RXF8_MODE_VAL == ECAN_RXFn_ENABLE )
         #if ( ECAN_RXF8_MSG_TYPE_VAL == ECAN_MSG_STD )
-            _SetStdRXFnValue(RXF8, ECAN_RXF9_VAL);
+            _SetStdRXFnValue(RXF8, ECAN_RXF8_VAL);
         #else
-            _SetXtdRXFnValue(RXF8, ECAN_RXF9_VAL);
+            _SetXtdRXFnValue(RXF8, ECAN_RXF8_VAL);
         #endif
     #endif
 
@@ -492,7 +492,7 @@ void ECANInitialize(void)
 
     // SDFLC value
 
-    // Exit with speicfied mode.  If selected mode is Configuration,
+    // Exit with specified mode.  If selected mode is Configuration,
     // we do not need to do anything.
 #if ( ECAN_INIT_MODE != ECAN_INIT_CONFIGURATION )
     ECANSetOperationMode(ECAN_INIT_MODE);

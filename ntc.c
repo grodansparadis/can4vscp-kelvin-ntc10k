@@ -66,5 +66,5 @@ double Celsius2Kelvin(double tc)
 
 double Kelvin2Celsius(double tf)
 {
-    return ( tf - 273.16);
+    return (tf - 27316.0);
 }

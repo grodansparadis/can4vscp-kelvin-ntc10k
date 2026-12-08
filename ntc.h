@@ -43,7 +43,7 @@
 // Bit 4 = 0 High alarm disabled
 // Bit 5 = 0 Alarm is sent
 // Bit 6 = 0 Normal TurnOn/Off
-// Bit 7 = 0 Non continues alarm
+// Bit 7 = 0 Non-continuous alarm
 // 
 #define DEFAULT_CONTROL_REG                 0b00000001
 
@@ -54,7 +54,7 @@
 #define MASK_CONTROL_TURNX_INVERT           0x40
 #define MASK_CONTROL_CONTINUOUS             0x80
 
-// Default report interval fro sensor 0
+// Default report interval for sensor 0
 #define DEFAULT_REPORT_INTERVAL_SENSOR0     30
 
 // Default report interval for sensor 1-5
@@ -144,11 +144,11 @@
 // Default value for control register
 // bit 0,1 - Temperature
 // Bit 2 - Reserved bit
-// Bit 3 = Low alarm eanble
+// Bit 3 = Low alarm enable
 // Bit 4 = High alarm enable
 // Bit 5 = Enable TurnOn/Off
 // Bit 6 = Enable invert TurnOn/TurnOff
-// Bit 7 = Continues alarm
+// Bit 7 = Continuous alarm
 #define CONFIG_ENABLE_LOW_ALARM             (1<<3)
 #define CONFIG_ENABLE_HIGH_ALARM            (1<<4)
 #define CONFIG_ENABLE_TURNX                 (1<<5)

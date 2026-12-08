@@ -126,8 +126,8 @@ const uint8_t vscp_deviceURL[] = "www.eurosource.se/ntc10KA_3.xml";
 // Global Variable Declarations
 int16_t current_temp[6]; // Current temperature
 
-uint8_t adc[NUMBER_OF_TEMP_SERIES * 12];    // Current ADC values
-uint8_t adc_conversion_flags;               // Bits to flag new ADC values
+volatile uint8_t adc[NUMBER_OF_TEMP_SERIES * 12]; // Current ADC values
+volatile uint8_t adc_conversion_flags;      // Bits to flag new ADC values
 uint8_t adc_series_counter;                 // Series counter
 
 volatile uint16_t sendTimer;                // Timer for CAN send
@@ -200,7 +200,7 @@ void interrupt low_priority interrupt_at_low_vector( void )
     } // Timer & button
 
     // Check ADC
-    if ( PIR1bits.ADIF ) {
+    if ( PIE1bits.ADIE && PIR1bits.ADIF ) {
 
 #if defined(_18F2580)        
         switch (0x3C & ADCON0) {
@@ -469,12 +469,13 @@ void doWork(void)
 {
     uint8_t i, j;
     uint16_t B;
-    double avarage;
+    double average;
     double resistance;
     double Rinf;
     double temp;
     double v;
     double calVoltage;
+    uint8_t adcInterruptEnabled;
 
     calVoltage = (double)construct_unsigned16( eeprom_read(EEPROM_CALIBRATED_VOLTAGE_MSB),
                                         eeprom_read(EEPROM_CALIBRATED_VOLTAGE_LSB) ) / 10000.0;
@@ -484,15 +485,24 @@ void doWork(void)
 
     for (i = 0; i < 6; i++) {
 
-        if (adc_conversion_flags & 1 << i) {
+        adcInterruptEnabled = PIE1bits.ADIE;
+        PIE1bits.ADIE = 0;
+        if (!(adc_conversion_flags & (1 << i))) {
+            PIE1bits.ADIE = adcInterruptEnabled;
+            continue;
+        }
 
-            // Calculate mean value for this adc
-            avarage = 0;
-            for (j = 0; j < NUMBER_OF_TEMP_SERIES; j++) {
-                avarage +=  construct_unsigned16( adc[12 * j + 2 * i], 
-                                                    adc[12 * j + 2 * i + 1] );
-            }
-            avarage = avarage / NUMBER_OF_TEMP_SERIES;
+        // Calculate mean value for this ADC while the ISR cannot change it.
+        average = 0;
+        for (j = 0; j < NUMBER_OF_TEMP_SERIES; j++) {
+            average += construct_unsigned16(adc[12 * j + 2 * i],
+                                            adc[12 * j + 2 * i + 1]);
+        }
+        average = average / NUMBER_OF_TEMP_SERIES;
+        adc_conversion_flags &= ~(1 << i);
+        PIE1bits.ADIE = adcInterruptEnabled;
+
+        if ((average > 0.0) && (calVoltage > 0.0)) {
 
             if (1) {
 
@@ -511,10 +521,10 @@ void doWork(void)
                 
 #if defined(_18F2580)   
                 // V2 = adc * voltage/1024
-                v = calVoltage * (double)avarage/1024;
+                v = calVoltage * average / 1024;
 #else  
                 // V2 = adc * voltage/4096
-                v = calVoltage * (double)avarage/4096;
+                v = calVoltage * average / 4096;
 #endif                
                 // R1 = (R2V - R2V2) / V2  R2= 10K, V = 5V,  V2 = adc * voltage/1024
                 resistance = ( 10000.0*(calVoltage - v) ) / v;
@@ -524,12 +534,12 @@ void doWork(void)
                 //itemp = log(r/Rinf);
                 temp -= 273.15; // Convert Kelvin to Celsius
                 
-                //avarage = testadc;
+                //average = testadc;
                 /*  https://learn.adafruit.com/thermistor/using-a-thermistor
-                avarage = (1023/avarage) - 1;
-                avarage = 10000 / avarage;      // Resistance of termistor
-                //temp = avarage/10000;           // (R/Ro)
-                temp = 10000/avarage;
+                average = (1023/average) - 1;
+                average = 10000 / average;      // Resistance of thermistor
+                //temp = average/10000;           // (R/Ro)
+                temp = 10000/average;
                 temp = log(temp);               // ln(R/Ro)
                 temp /= B;                      // 1/B * ln(R/Ro)
                 temp += 1.0 / (25 + 273.15);    // + (1/To)
@@ -563,9 +573,6 @@ void doWork(void)
                 current_temp[ i ] = (current_temp[ i ] + ((long) (temp * 100) + getCalibrationValue(i))) / 2;
 
             }
-
-            // Reset flag
-            adc_conversion_flags &= ~(1 << i);
 
         }
     }
@@ -814,7 +821,7 @@ void doOneSecondWork(void)
 
             if (current_temp[ i ] > (setpoint * 100)) {
 
-                // We have a low alarm condition
+                // We have a high alarm condition
                 high_alarm |= (1 << i);
 
                 // Set module alarm flag
@@ -1095,7 +1102,7 @@ void init_app_eeprom(void)
 {
     // Zone sub zone
     eeprom_write( EEPROM_ZONE, 0 );
-    eeprom_write( EEPROM_ZONE, 0 );
+    eeprom_write( EEPROM_SUBZONE, 0 );
     
     eeprom_write(EEPROM_CONTROLREG0, DEFAULT_CONTROL_REG);
     eeprom_write(EEPROM_CONTROLREG1, DEFAULT_CONTROL_REG);
@@ -1353,7 +1360,7 @@ void handle_sync(void)
 
 uint8_t vscp_readAppReg(unsigned char reg)
 {
-    uint8_t rv;
+    uint8_t rv = 0;
     //int tmpval;
     //uint8_t val, checksum;
     //uint8_t unit = (0x03 & eeprom_read(EEPROM_CONTROLREG0));
@@ -1692,7 +1699,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
                 rv = eeprom_read(EEPROM_SENSOR0_ZONE);
                 break;
 
-            // Sub zone for senor 0
+            // Sub zone for sensor 0
             case 0x4B:
                 rv = eeprom_read(EEPROM_SENSOR0_SUBZONE);
                 break;
@@ -1702,7 +1709,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
                 rv = eeprom_read(EEPROM_SENSOR1_ZONE);
                 break;
 
-            // Sub zone for senor 1
+            // Sub zone for sensor 1
             case 0x4D:
                 rv = eeprom_read(EEPROM_SENSOR1_SUBZONE);
                 break;
@@ -1712,7 +1719,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
                 rv = eeprom_read(EEPROM_SENSOR2_ZONE);
                 break;
 
-            // Sub zone for senor 2
+            // Sub zone for sensor 2
             case 0x4F:
                 rv = eeprom_read(EEPROM_SENSOR2_SUBZONE);
                 break;
@@ -1722,7 +1729,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
                 rv = eeprom_read(EEPROM_SENSOR3_ZONE);
                 break;
 
-            // Sub zone for senor 3
+            // Sub zone for sensor 3
             case 0x51:
                 rv = eeprom_read(EEPROM_SENSOR3_SUBZONE);
                 break;
@@ -1732,7 +1739,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
                 rv = eeprom_read(EEPROM_SENSOR4_ZONE);
                 break;
 
-            // Sub zone for senor 4
+            // Sub zone for sensor 4
             case 0x53:
                 rv = eeprom_read(EEPROM_SENSOR4_SUBZONE);
                 break;
@@ -1742,7 +1749,7 @@ uint8_t vscp_readAppReg(unsigned char reg)
                 rv = eeprom_read(EEPROM_SENSOR5_ZONE);
                 break;
 
-            // Sub zone for senor 5
+            // Sub zone for sensor 5
             case 0x55:
                 rv = eeprom_read(EEPROM_SENSOR5_SUBZONE);
                 break;
@@ -2543,6 +2550,7 @@ uint8_t vscp_writeAppReg(unsigned char reg, unsigned char val)
             case 0x70:
                 eeprom_write(EEPROM_HYSTERESIS_SENSOR2, val);
                 rv = eeprom_read(EEPROM_HYSTERESIS_SENSOR2);
+                break;
 
             // Hysteresis for sensor 3
             case 0x71:
@@ -2587,6 +2595,13 @@ uint8_t vscp_writeAppReg(unsigned char reg, unsigned char val)
             default:
                 rv = ~val; // error return
                 break;
+        }
+
+        if ((reg >= 0x32) && (reg <= 0x49)) {
+            uint8_t sensor = (reg <= 0x3D) ?
+                    (reg - 0x32) / 2 : (reg - 0x3E) / 2;
+            low_alarm &= ~(1 << sensor);
+            high_alarm &= ~(1 << sensor);
         }
     }
     else if (1 == vscp_page_select) {

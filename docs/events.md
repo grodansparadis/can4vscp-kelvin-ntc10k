@@ -9,9 +9,9 @@ Here the events sent by the module is described.
 
 The data coding byte is the measurement data coding format described in the VSCP specification here [VSCP data coding](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_measurements?id=datacoding).
 
-The normalized integer is stored as a two complement 16-bit integer. To convert
+The normalized integer is stored as a two's complement 16-bit integer. To convert
 
-1. Calculate the 16-bit twos complement as MSB byte * 256 + LSB byte.
+1. Calculate the 16-bit two's complement value as MSB byte * 256 + LSB byte.
 
 2. If the most significant bit is not set (Equal or less then 32767) this is a positive temperature. Divide by 100 and you have the temperature. 
 
@@ -32,7 +32,7 @@ The data part of the event will be
 
   - **Byte 0**: Normalized integer, Celsius, Sensor 1
   - **Byte 1**: Decimal point should be shifted two steps to the left.
-  - **Byte 2/3**: Bit 16 is a one meaning it's a negative number. Temperature is a two complement number. 0xF060 = 0b1111000001100000. Invert which give 0b0000111110011111 add one which give 0b0000111110100000 = 4000. Divide by 100 gives 40.00 The read temperature is -40.00 ºC.
+  - **Byte 2/3**: Bit 16 is a one, meaning it's a negative number. Temperature is a two's complement number. 0xF060 = 0b1111000001100000. Inverting gives 0b0000111110011111; adding one gives 0b0000111110100000 = 4000. Divide by 100 to get 40.00. The read temperature is -40.00 ºC.
 
 ###  Example: 
 #### A positive temperature in Celsius from sensor 1
@@ -65,7 +65,7 @@ The data part of the event will be
 
   - **Byte 0**: Normalized integer, Fahrenheit, Sensor 5
   - **Byte 1**: Decimal point should be shifted two steps to the left.
-  - **Byte 2/3**: Bit 16 is a one meaning it's a negative number. Temperature is a two complement number. 0xFF76 = 0b1111111101110110. Invert which give 0b0000000010001001 add one which give 0b0000000010001010 = 138. Divide by 100 gives 1.38 The read temperature is -1.38 ºF.
+  - **Byte 2/3**: Bit 16 is a one, meaning it's a negative number. Temperature is a two's complement number. 0xFF76 = 0b1111111101110110. Inverting gives 0b0000000010001001; adding one gives 0b0000000010001010 = 138. Divide by 100 to get 1.38. The read temperature is -1.38 ºF.
 
  
 
@@ -120,7 +120,7 @@ If enabled the event is sent when a temperature sensor goes below a low alarm se
 
 The [hysteresis registers](https://grodansparadis.github.io/can4vscp-kelvin-ntc10k/#/./registers?id=sensor-hysteresis-registers) is used so that after an alarm event has been sent a new alarm event is not sent until the temperature goes below/above the value set in the set point plus(low)/minus(high) signed content of hysteresis register. 
 
-A read of the alarm register will reset the alarm status and alarm events will not be sent out again until the the temperature changed with the hysteresis amount.
+A read of the alarm register will reset the alarm status, and alarm events will not be sent out again until the temperature changes by the hysteresis amount.
 
 | Event | Description |
 | ----- | ----------- |

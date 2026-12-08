@@ -69,19 +69,19 @@
 // CAN Capture Mode
 #define ECAN_CAPTURE_MODE_VAL ECAN_CAPTURE_MODE_DISABLE
 //
-// RXB0 Recieve Mode
+// RXB0 Receive Mode
 #define ECAN_RXB0_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // RXB0 Double Buffer Mode
 #define ECAN_RXB0_DBL_BUFFER_MODE_VAL ECAN_DBL_BUFFER_MODE_DISABLE
 //
-// RXB1 Recieve Mode
+// RXB1 Receive Mode
 #define ECAN_RXB1_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B0 Tx/Rx mode Mode
 #define ECAN_B0_TXRX_MODE_VAL ECAN_BUFFER_RX
 //
-// B0 Recieve Mode
+// B0 Receive Mode
 #define ECAN_B0_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B0 Auto RTR Mode
@@ -90,7 +90,7 @@
 // B1 Tx/Rx mode Mode
 #define ECAN_B1_TXRX_MODE_VAL ECAN_BUFFER_RX
 //
-// B1 Recieve Mode
+// B1 Receive Mode
 #define ECAN_B1_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B1 Auto RTR Mode
@@ -99,7 +99,7 @@
 // B2 Tx/Rx mode Mode
 #define ECAN_B2_TXRX_MODE_VAL ECAN_BUFFER_RX
 //
-// B2 Recieve Mode
+// B2 Receive Mode
 #define ECAN_B2_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B2 Auto RTR Mode
@@ -108,7 +108,7 @@
 // B3 Tx/Rx mode Mode
 #define ECAN_B3_TXRX_MODE_VAL ECAN_BUFFER_TX
 //
-// B3 Recieve Mode
+// B3 Receive Mode
 #define ECAN_B3_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B3 Auto RTR Mode
@@ -117,7 +117,7 @@
 // B4 Tx/Rx mode Mode
 #define ECAN_B4_TXRX_MODE_VAL ECAN_BUFFER_TX
 //
-// B4 Recieve Mode
+// B4 Receive Mode
 #define ECAN_B4_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B4 Auto RTR Mode
@@ -126,7 +126,7 @@
 // B5 Tx/Rx mode Mode
 #define ECAN_B5_TXRX_MODE_VAL ECAN_BUFFER_TX
 //
-// B5 Recieve Mode
+// B5 Receive Mode
 #define ECAN_B5_MODE_VAL ECAN_RECEIVE_EXTENDED
 //
 // B5 Auto RTR Mode

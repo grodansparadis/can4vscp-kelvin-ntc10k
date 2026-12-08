@@ -12,11 +12,11 @@ The next value is the [[registers#voltage_calibration_registers|voltage calibrat
 
 The last and most important place are the  [[registers#sensor_calibration_registers|sensor calibration registers]] which can be used to set up a calibration value for each sensor that will be added or subtracted from the read value before it is reported. 
 
-Values are stored as [twos complement numbers](https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html) and is as usual 100 times the actual value.
+Values are stored as [two's complement numbers](https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html) and are, as usual, 100 times the actual value.
 
 For example your sensor shows a temperature that is 1.4 degrees to low. 1.4 time 100 is 140 which is 0x008C in hexadecimal. So store 0x00 in the MSB byte and 0x8C in the LSB byte of the calibration value for that sensor. Now 1.4 degrees will be added to the measured value before it is reported and used in calculations.
 
-Another sample is if your sensor measure a value that is 1.9 degrees to high. We therefore need to subtract 1.9. 100 * -1.9 = -190. This is  0xFF42 as a twos complement number  (190 =   0x00BE (0000 0000 1011 1110), Invert which give 0xFF41 (1111 1111 0100 0001), add one which gives 0cxFF42).
+Another example is if your sensor measures a value that is 1.9 degrees too high. We therefore need to subtract 1.9. 100 * -1.9 = -190. This is 0xFF42 as a two's complement number (190 = 0x00BE (0000 0000 1011 1110), invert to get 0xFF41 (1111 1111 0100 0001), then add one to get 0xFF42).
 
 ![](./images/calibration.jpg)
 
@@ -45,12 +45,12 @@ In registers [[registers#description_of_control_register_bits|0:2 - 0:7]] you ca
 ## Temperature measurements 
 If you have gone through the steps above you can now read temperature data in [[registers#temperature_registers|registers 0:8 - 0:19]]. The temperature is shown in the selected unit as an integer which is temperature * 100. 
 
-The temperature registers is located in pairs (Most significant byte followed my the least significant byte) and they can be read to get the current temperature for each sensor. The temperature is stored as a 16-bit two complement of a normalized temperature. This means you have to divide the read temperature by 100 to get the temperature value. 
+The temperature registers are located in pairs (most significant byte followed by the least significant byte) and can be read to get the current temperature for each sensor. The temperature is stored as a 16-bit two's complement value of the normalized temperature. Divide the read temperature by 100 to get the temperature value.
 
 To get the temperature and calculate the temperature for a specific sensor. 
 
 * Read MSB register. Read LSB register.
-* Calculate the 16-bit twos complement as MSB reading * 256 + LSB reading.
+* Calculate the 16-bit two's complement value as MSB reading * 256 + LSB reading.
 * If the most significant bit is not set (Equal or less then 32767) this is a positive temperature. Divide by 100 and you have the temperature. 
 * If the most significant bit is set (Greater than 32767) this is a negative temperature. Now invert the result (the bits are inverted; 0 becomes 1, and 1 becomes 0) and add one to the result. Dive by 100 and you have the temperature.
 
@@ -62,9 +62,9 @@ After entering a value here [temperature events](./events#temperature_event) wil
 
 In the [low alarm register](registers#low_alarm_registers) and in the [high alarm registers](registers#high_alarm_registers) registers you can set the levels at which [alarm events](events#alarm_event) are sent.
 
-An activated low alarm event (activated by setting bit 3 in the [control register](registers#description_of_control_register_bits)) is sent when the temperature is going below the low alarm value. When this happens the low alarm bit in the `standard alarm register` is set. This bit will only be rested by reading the alarm register. The alarm is considered active as long as the temperature is below the low alarm set point + the hysteresis value set in [sensor hysteresis registers](registers#sensor_hysteresis_registers). So if temperature moves above this point a new alarm event will be sent again when temperature again is moving below the set point.
+An activated low alarm event (activated by setting bit 3 in the [control register](registers#description_of_control_register_bits)) is sent when the temperature goes below the low alarm value. When this happens the low alarm bit in the `standard alarm register` is set. This bit will only be reset by reading the alarm register. The alarm is considered active as long as the temperature is below the low alarm set point + the hysteresis value set in [sensor hysteresis registers](registers#sensor_hysteresis_registers). So if the temperature moves above this point, a new alarm event will be sent when it moves below the set point again.
 
-An activated high alarm event (activated by setting bit 4 in the [control register](registers#description_of_control_register_bits)) is sent when the temperature is going above the high alarm value. When this happens the high alarm bit in the `standard alarm register` is set. This bit will only be rested by reading the alarm register. The alarm is considered active as long as the temperature is above the low alarm set point - the hysteresis value set in [sensor hysteresis registers](registers#sensor_hysteresis_registers). So if temperature moves below this point a new alarm event will be sent again when temperature again is moving above the set point.
+An activated high alarm event (activated by setting bit 4 in the [control register](registers#description_of_control_register_bits)) is sent when the temperature goes above the high alarm value. When this happens the high alarm bit in the `standard alarm register` is set. This bit will only be reset by reading the alarm register. The alarm is considered active as long as the temperature is above the high alarm set point - the hysteresis value set in [sensor hysteresis registers](registers#sensor_hysteresis_registers). So if the temperature moves below this point, a new alarm event will be sent when it moves above the set point again.
 
 It is possible to have continuous alarms events sent by setting bit 7 in the [control register](registers#description_of_control_register_bits). An alarm event will be sent every second while the alarm condition persist.
 
@@ -76,7 +76,7 @@ Another bit, bit 6, in the control register decides when the TurnOff/TurnOn even
 
 ![](./images/limits.png)
 
-The picture shows a real world example where a Kelvin NTC10K module measures temperature in a fridge which have its compressor controlled by a [Paris relay module](http://www.grodansparadis.com/paris/paris.html). The [Paris decision matrix](http://grodansparadis.github.io/can4vscp-paris/#/./decisionmatrix) is programmed to turn on the compressor when TurnOn events is received from the the zone/subzone programmed into the Kelvin NTC10K module sensor that measure the fridge temperature.
+The picture shows a real-world example where a Kelvin NTC10K module measures temperature in a fridge whose compressor is controlled by a [Paris relay module](http://www.grodansparadis.com/paris/paris.html). The [Paris decision matrix](http://grodansparadis.github.io/can4vscp-paris/#/./decisionmatrix) is programmed to turn on the compressor when TurnOn events are received from the zone/subzone programmed into the Kelvin NTC10K module sensor that measures the fridge temperature.
 
 So here TurnOff events are sent by the Kelvin NTC10K module when the temperature go below -22 degrees Celsius. This event is received by the Paris module and it turn of the relay that controls the fridge compressor. Continuous mode is activated so the TurnOff events are sent until the temperature reach -20 degrees Celsius. A function to protect against events not being delivered.
 
