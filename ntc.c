@@ -26,7 +26,7 @@
 #include "vscp-compiler.h"
 #include "vscp-projdefs.h"
 
-#include <p18cxxx.h>
+#include <xc.h>
 #include <float.h>
 #include <math.h>
 #include "ntc.h"

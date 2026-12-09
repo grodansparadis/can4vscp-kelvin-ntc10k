@@ -26,11 +26,10 @@
 #include "vscp-compiler.h"
 #include "vscp-projdefs.h"
 
-#include <p18cxxx.h>
-#include <timers.h>
-#include <adc.h>
+#include <xc.h>
+#include "xc8-compat.h"     // Replaces plib (timers, ADC, EEPROM)
 #include <math.h>
-#include <vscp-inttypes.h>
+#include <inttypes.h>
 #include <ECAN.h>
 #include <vscp-firmware.h>
 #include <vscp-class.h>
@@ -83,7 +82,7 @@
 
 #endif
 
-#else if defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
+#elif defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
 
 
 // CONFIG1L
@@ -151,7 +150,9 @@ double sh_coefficients[6*3];    // 6 sensors each with 3 32-bit constants
 //      	- Services GP3 Pin Change
 //////////////////////////////////////////////////////////////////////////////
 
-void interrupt low_priority interrupt_at_low_vector( void )
+// Interrupt priorities are not enabled (IPEN = 0), so every interrupt goes
+// to the high priority vector (0x08, 0x808 behind the bootloader).
+void __interrupt(high_priority) interrupt_at_low_vector( void )
 {
     // Check timer
     if (INTCONbits.TMR0IF) { // If A Timer0 Interrupt, Then
@@ -989,7 +990,7 @@ void init()
                 ADC_CH0 & ADC_INT_ON & ADC_11ANA &
                     ADC_VREFPLUS_VDD & ADC_VREFMINUS_VSS,
                 15 );
-#else if defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
+#elif defined(_18F25K80) || defined(_18F26K80) || defined(_18F45K80) || defined(_18F46K80) || defined(_18F65K80) || defined(_18F66K80)
         
     // Disable comparators
     CM1CON = 0x00;
