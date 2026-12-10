@@ -43,7 +43,7 @@ The **daisy chain** connector is described below.
 
 The firmware of a circuit equipped with a Microchip microprocessor usually can be programmed in circuit. That is when it is mounted on a printed circuit board. This is also true for the Paris relay module which have the programming connector on-board (J3). The **programming
 connector** is used to reprogram the module. This is more convenient to do using the bootloader software but in debugging or if the bootloader has gotten corrupt connecting a standard Microchip PIC programmer to this connector is the only way to reprogram the module. If you have a programmer for Microchip processors (Real ICE, ICD-2, ICD-3, PICKIT-2, PICKIT3 or other) you can program your own firmware or the latest official firmware into the module using MPLABX or similar tools. You can always find a link to the latest firmware on the [Kelvin NTC10K module
-home page](https://www.grodansparadis.com/kelvinntc10k/kelvin-ntc10ka.html).
+home page](https://github.com/grodansparadis/can4vscp-kelvin-ntc10k).
 
 ![](./images/kelvin_parts_b.png)
 
@@ -63,7 +63,7 @@ To activate the **termination** solder a cable between holes. This will activate
 
 The individual positions for the twelve position termination block is numbered from the right (looking into it) as in the figure below.
 
-![](kelvin_termination_block.png)
+![](./images/kelvin_termination_block.png)
 
 | Pin | Description |
 | --- | ----------- |
@@ -123,7 +123,7 @@ Recommended connector is RJ-34/RJ-12 or RJ-11 with pin out as in this table.
 |  7 6    | GND       |        | RJ-12 | RJ-45 | Brown/White |
 |  8      | GND       |        |       | RJ-45 | Brown |
 
-![RJ-11/12/45 pin-out](./images7rj45.jpg)
+![RJ-11/12/45 pin-out](./images/rj45.jpg)
 
 Always use a pair of twisted wires for CANH/CANL for best noise immunity. If the EIA/TIA 56B standard is used this condition will be satisfied. This is good as most Ethernet networks already is wired this way.
 
@@ -164,7 +164,7 @@ The LED is used to indicate the status of the module. It will light steady when 
 | LED | Description |
 | :---: | ----------- |
 | Steady | No error. Firmware running. |
-| Blinking | Module is going through the [nickname discovery process](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_level_i_specifics?id=address-or-nickname-assignment-for-level-i-nodes). |
+| Blinking | Module is going through the [nickname discovery process](https://grodansparadis.github.io/vscp-doc-spec/#/./vscp_level_i_specifics?id=address-or-nickname-assignment). |
 
 ### CAN
 

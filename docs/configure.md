@@ -54,19 +54,19 @@ To get the temperature and calculate the temperature for a specific sensor.
 * If the most significant bit is not set (Equal or less then 32767) this is a positive temperature. Divide by 100 and you have the temperature. 
 * If the most significant bit is set (Greater than 32767) this is a negative temperature. Now invert the result (the bits are inverted; 0 becomes 1, and 1 becomes 0) and add one to the result. Dive by 100 and you have the temperature.
 
-However usually this is not the way to get temperature readings. Instead you set a report interval for a sensor expressed in seconds in the [report interval register](./registers#report_interval_registers) (or set to zero to turn of reporting) and get temperature readings automatically delivered/reported.
+However usually this is not the way to get temperature readings. Instead you set a report interval for a sensor expressed in seconds in the [report interval register](./registers?id=report-interval-registers) (or set to zero to turn of reporting) and get temperature readings automatically delivered/reported.
 
-After entering a value here [temperature events](./events#temperature_event) will be sent with the configured interval. The receiver of this information can be another module, a routine that writes them to a database or a websocket widget that diagram them live on a screen or on a web page.
+After entering a value here [temperature events](./events?id=temperature-event) will be sent with the configured interval. The receiver of this information can be another module, a routine that writes them to a database or a websocket widget that diagram them live on a screen or on a web page.
 
 ## Alarms
 
-In the [low alarm register](registers#low_alarm_registers) and in the [high alarm registers](registers#high_alarm_registers) registers you can set the levels at which [alarm events](events#alarm_event) are sent.
+In the [low alarm register](./registers?id=low-alarm-registers) and in the [high alarm registers](./registers?id=high-alarm-registers) registers you can set the levels at which [alarm events](./events?id=alarm-event) are sent.
 
-An activated low alarm event (activated by setting bit 3 in the [control register](registers#description_of_control_register_bits)) is sent when the temperature goes below the low alarm value. When this happens the low alarm bit in the `standard alarm register` is set. This bit will only be reset by reading the alarm register. The alarm is considered active as long as the temperature is below the low alarm set point + the hysteresis value set in [sensor hysteresis registers](registers#sensor_hysteresis_registers). So if the temperature moves above this point, a new alarm event will be sent when it moves below the set point again.
+An activated low alarm event (activated by setting bit 3 in the [control register](./registers?id=description-of-control-register-bits)) is sent when the temperature goes below the low alarm value. When this happens the low alarm bit in the `standard alarm register` is set. This bit will only be reset by reading the alarm register. The alarm is considered active as long as the temperature is below the low alarm set point + the hysteresis value set in [sensor hysteresis registers](./registers?id=sensor-hysteresis-registers). So if the temperature moves above this point, a new alarm event will be sent when it moves below the set point again.
 
-An activated high alarm event (activated by setting bit 4 in the [control register](registers#description_of_control_register_bits)) is sent when the temperature goes above the high alarm value. When this happens the high alarm bit in the `standard alarm register` is set. This bit will only be reset by reading the alarm register. The alarm is considered active as long as the temperature is above the high alarm set point - the hysteresis value set in [sensor hysteresis registers](registers#sensor_hysteresis_registers). So if the temperature moves below this point, a new alarm event will be sent when it moves above the set point again.
+An activated high alarm event (activated by setting bit 4 in the [control register](./registers?id=description-of-control-register-bits)) is sent when the temperature goes above the high alarm value. When this happens the high alarm bit in the `standard alarm register` is set. This bit will only be reset by reading the alarm register. The alarm is considered active as long as the temperature is above the high alarm set point - the hysteresis value set in [sensor hysteresis registers](./registers?id=sensor-hysteresis-registers). So if the temperature moves below this point, a new alarm event will be sent when it moves above the set point again.
 
-It is possible to have continuous alarms events sent by setting bit 7 in the [control register](registers#description_of_control_register_bits). An alarm event will be sent every second while the alarm condition persist.
+It is possible to have continuous alarms events sent by setting bit 7 in the [control register](./registers?id=description-of-control-register-bits). An alarm event will be sent every second while the alarm condition persist.
 
 ## Controlling things 
 
@@ -76,7 +76,7 @@ Another bit, bit 6, in the control register decides when the TurnOff/TurnOn even
 
 ![](./images/limits.png)
 
-The picture shows a real-world example where a Kelvin NTC10K module measures temperature in a fridge whose compressor is controlled by a [Paris relay module](http://www.grodansparadis.com/paris/paris.html). The [Paris decision matrix](http://grodansparadis.github.io/can4vscp-paris/#/./decisionmatrix) is programmed to turn on the compressor when TurnOn events are received from the zone/subzone programmed into the Kelvin NTC10K module sensor that measures the fridge temperature.
+The picture shows a real-world example where a Kelvin NTC10K module measures temperature in a fridge whose compressor is controlled by a [Paris relay module](https://grodansparadis.github.io/can4vscp-paris/). The [Paris decision matrix](http://grodansparadis.github.io/can4vscp-paris/#/./decisionmatrix) is programmed to turn on the compressor when TurnOn events are received from the zone/subzone programmed into the Kelvin NTC10K module sensor that measures the fridge temperature.
 
 So here TurnOff events are sent by the Kelvin NTC10K module when the temperature go below -22 degrees Celsius. This event is received by the Paris module and it turn of the relay that controls the fridge compressor. Continuous mode is activated so the TurnOff events are sent until the temperature reach -20 degrees Celsius. A function to protect against events not being delivered.
 
