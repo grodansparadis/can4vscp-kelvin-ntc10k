@@ -70,3 +70,6 @@
 /kelvin_ntc.X/nbproject/Package-Debug_2580.bash
 /kelvin_ntc.X/nbproject/Package-Relocated_2580.bash
 /kelvin_ntc.X/dist/Relocated_26K80/
+
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/can4vscp-kelvin-ntc10k.pdf
