@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 - Documentation: removed docs/start.md, an old start page with broken links that was not in the menu
 - Documentation: replaced dead links and restored missing pictures
 

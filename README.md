@@ -1,3 +1,5 @@
+**Documentation:** <https://grodansparadis.github.io/can4vscp-kelvin-ntc10k/>
+
 ![](./images/opensourcehw-100x82.png)
 
 -----
